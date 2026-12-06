@@ -1,34 +1,29 @@
-        <div class="col-sm-12 col-md-6 col-lg-4">
-          <div class="card mb-3 bold-border" style="max-width: 540px;">
-            <div class="row g-0">
-              <div class="col-md-4">
-                <a href="{{ poster_path }}" target="_blank">
-                  <img src="{{ poster_path }}" class="card-img" alt="{{ title }}">
-                </a>
-              </div>
-              <div class="col-md-8">
-                <div class="card-body">
-                  <h4 class="card-title">{{ title }}</h4>{% if subtitle %}<h6><i>{{ subtitle }}</i></h6>{% endif %}
-                  <ul class="list-group">
-                    <li class="list-group-item list-group-item-primary">{{ description }}</li>
-                    <li class="list-group-item list-group-item-success">语言：{{ language }}</li>
-                    <li class="list-group-item list-group-item-info">字幕：{{ subtitle_text }}</li>
-                    <li class="list-group-item list-group-item-danger">下载：{% if menu_path %}
-                      <a target="_blank" href="{{ menu_path }}">[目录]</a>
-{% endif %}
-                      <button type="button" class="btn button-link" data-bs-toggle="modal" data-bs-target="#downloadModal" 
-                        data-bs-download="{{ download_link }}" 
-                        data-uuid="{{ password }}">[{{ download_name }}]</button>
-                    </li>
-                    <li class="list-group-item list-group-item-warning">
-                      {{ format_badges | safe }}
-                    </li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-            <div class="card-footer">
-              <small class="text-muted">{{ card_foot }}</small>
-            </div>
-          </div>
-        </div>
+                <article id="{{ card.anchor }}" class="film-card{% if not card.poster %} film-without-poster{% endif %}" tabindex="-1">
+                    {% if card.poster %}
+                    <a class="film-poster-link" href="{{ card.poster }}" target="_blank" rel="noopener" aria-label="查看{{ card.title }}的封面">
+                        <img class="film-poster" src="{{ card.poster }}" alt="" loading="lazy" decoding="async">
+                    </a>
+                    {% endif %}
+                    <div class="film-body">
+                        <h3>{{ card.title }}</h3>
+                        {% if card.subtitle %}<p class="film-subtitle">{{ card.subtitle }}</p>{% endif %}
+                        {% if card.description %}<p class="film-description">{{ card.description }}</p>{% endif %}
+                        {% if card.language or card.subtitle_text or card.formats %}
+                        <dl class="film-details">
+                            {% if card.language %}<div><dt>语言</dt><dd>{{ card.language }}</dd></div>{% endif %}
+                            {% if card.subtitle_text %}<div><dt>字幕</dt><dd>{{ card.subtitle_text }}</dd></div>{% endif %}
+                            {% if card.formats %}<div><dt>格式</dt><dd class="film-formats">{% for format in card.formats %}<span>{{ format }}</span>{% endfor %}</dd></div>{% endif %}
+                        </dl>
+                        {% endif %}
+                        {% if card.directory or card.download_link %}
+                        <div class="film-actions">
+                            {% if card.directory %}<a class="section-page-link" href="{{ card.directory }}" target="_blank" rel="noopener">查看目录</a>{% endif %}
+                            {% if card.download_link %}
+                            <button type="button" class="download-button" data-bs-toggle="modal" data-bs-target="#downloadModal"
+                                    data-bs-download="{{ card.download_link }}" data-uuid="{{ card.password }}">{{ card.download_name or "下载" }}</button>
+                            {% endif %}
+                        </div>
+                        {% endif %}
+                    </div>
+                    {% if card.footer %}<footer class="film-footer">{{ card.footer | safe }}</footer>{% endif %}
+                </article>

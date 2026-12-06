@@ -2,6 +2,9 @@
 (function() {
     'use strict';
 
+    // 本地预览的嵌入式窗口尺寸可能触发开发者工具检测。
+    if (['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname)) return;
+
     // 等待 DOM 加载完成后再执行
     window.addEventListener('DOMContentLoaded', function() {
         

@@ -1,178 +1,35 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <!-- 基础标题（会被 SEO 脚本覆盖） -->
-    <title>{{ section_title }}</title>
-    
-    <!-- 网站图标 -->
-    <link rel="icon" href="../docs/favicon.png" type="image/png">
-    
-    <!-- 样式表 -->
-    <link href="../docs/css/bootstrap.min.css" rel="stylesheet">
-    <link href="../docs/css/style.css" rel="stylesheet">
-    
-    <!-- Bootstrap 框架脚本 -->
-    <script src="../docs/js/bootstrap.bundle.min.js"></script>
-    
-    <!-- CDN 加速配置（必须最先加载）-->
-    <script src="../docs/js/cdn-config.js"></script>
-    
-    <!-- SEO 优化脚本 -->
-    <script src="../docs/js/seo-meta.js"></script>
-</head>
-<body>
-    <!-- 支付模态框 -->
-    <div class="modal fade" id="downloadModal" tabindex="-1" aria-labelledby="downloadModalLabel" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
-      <div class="modal-dialog modal-dialog-centered">
-          <div class="modal-content">
-              <div class="modal-header">
-                  <h5 class="modal-title" id="downloadModalLabel">请在 60 秒内 <font color="red">支付 5 元</font> 后下载：</h5>
-                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-              </div>
-              <div class="modal-body">
-                  <div class="d-flex justify-content-around">
-                      <img src="../imgs/pay/alipay.png" class="img-fluid" alt="alipay" width="33%">
-                      <img src="../imgs/pay/wechat.png" class="img-fluid" alt="wechat" width="33%">
-                      <img src="../imgs/pay/QQ.png" class="img-fluid" alt="QQ" width="33%">
-                  </div>
-                  <div id="downloadInfo" style="display: none; margin-top: 20px;">
-                      <hr>
-                      <div class="alert alert-info">
-                          <p><strong>下载链接：</strong><a id="modalDownloadLink" href="#" target="_blank">[点我下载]</a></p>
-                          <p class="d-flex justify-content-between align-items-center">
-                              <span>
-                                  <strong>提取码：</strong>
-                                  <span id="modalExtractCode"></span>
-                              </span>
-                              <button type="button" class="btn btn-sm btn-outline-secondary" onclick="copyToClipboard('modalExtractCode', event)">
-                                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard" viewBox="0 0 16 16">
-                                      <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/>
-                                      <path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/>
-                                  </svg>
-                                  复制
-                              </button>
-                          </p>
-                          <p class="d-flex justify-content-between align-items-center">
-                              <span>
-                                  <strong>解压密码：</strong>
-                                  <span id="modalUUID"></span>
-                              </span>
-                              <button type="button" class="btn btn-sm btn-outline-secondary" onclick="copyToClipboard('modalUUID', event)">
-                                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard" viewBox="0 0 16 16">
-                                      <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/>
-                                      <path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/>
-                                  </svg>
-                                  复制
-                              </button>
-                          </p>
-                      </div>
-                  </div>
-              </div>
-              <div class="modal-footer">
-                  <button type="button" class="btn btn-secondary" onclick="closeModal()">取消下载</button>
-                  <button type="button" class="btn btn-primary" id="confirmButton" disabled>等待支付 (60)</button>
-              </div>
-          </div>
-      </div>
-    </div>
+{% extends "layout.html" %}
 
-    <!-- 页面头部 -->
-    <div class="container my-3 sticky-top">
-      <div class="header-container">
-          <h1 class="header-title">
-              <img src="../docs/movies.png" alt="logo" class="header-logo">
-          </h1>
-          
-          <!-- 全局搜索框 -->
-          <div class="search-container">
-              <div class="input-group">
-                  <input type="text" 
-                         class="form-control" 
-                         id="globalSearchInput" 
-                         placeholder="搜索电影/剧集..." 
-                         aria-label="搜索">
-                  <button class="btn btn-primary" type="button" id="globalSearchBtn">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-                          <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/>
-                      </svg>
-                      搜索
-                  </button>
-              </div>
-          </div>
-          
-          <span class="header-explanation">
-              {{ HEADER_EXPLANATION | safe }}
-          </span>
-      </div>
-      <div class="card-container" id="cardContainer"></div>
-    </div>
-
-    <hr/>
-    <h4 id="section-{{ '%02d' | format(section_number) }}" style="color:#ffff00; background-color:#000000; text-align: center;">{{ section_title }}</h4>
-    <hr/>
-
-    <div class="container">
-      <div class="row">
-
-{{ cards }}
-
-      </div>
-    </div>
-
-    <br/>
-    <hr/>
-    <br/>
-
-    <!-- 回到顶部按钮 -->
-    <button id="backToTop" class="back-to-top" onclick="scrollToTop()" title="回到顶部">
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
-            <path fill-rule="evenodd" d="M8 15a.5.5 0 0 0 .5-.5V2.707l3.146 3.147a.5.5 0 0 0 .708-.708l-4-4a.5.5 0 0 0-.708 0l-4 4a.5.5 0 1 0 .708.708L7.5 2.707V14.5a.5.5 0 0 0 .5.5z"/>
-        </svg>
-    </button>
-    
-    <!-- 返回首页按钮 -->
-    <a href="../index.html" class="back-to-home" title="返回首页">
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
-            <path d="M8.354 1.146a.5.5 0 0 0-.708 0l-6 6A.5.5 0 0 0 1.5 7.5v7a.5.5 0 0 0 .5.5h4.5a.5.5 0 0 0 .5-.5v-4h2v4a.5.5 0 0 0 .5.5H14a.5.5 0 0 0 .5-.5v-7a.5.5 0 0 0-.146-.354L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293L8.354 1.146zM2.5 14V7.707l5.5-5.5 5.5 5.5V14H10v-4a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5v4H2.5z"/>
-        </svg>
-    </a>
-    
-    <!-- 搜索结果模态框 -->
-    <div class="modal fade" id="searchModal" tabindex="-1" aria-labelledby="searchModalLabel" aria-hidden="true">
-      <div class="modal-dialog modal-lg modal-dialog-scrollable">
-          <div class="modal-content">
-              <div class="modal-header">
-                  <h5 class="modal-title" id="searchModalLabel">搜索结果</h5>
-                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-              </div>
-              <div class="modal-body" id="searchResults">
-                  <div class="text-center text-muted">
-                      <p>正在搜索...</p>
-                  </div>
-              </div>
-          </div>
-      </div>
-    </div>
-    
-    <!-- ==================== 脚本加载区 ==================== -->
-    
-    <!-- 1. 模态框核心功能 - 确保倒计时立即可用 -->
-    <script src="../docs/js/main.js"></script>
-    
-    <!-- 2. 图片懒加载 -->
-    <script src="../docs/js/lazy-load.js"></script>
-    
-    <!-- 3. 全局搜索功能 -->
-    <script src="../docs/js/global-search.js"></script>
-    
-    <!-- 4. 卡片锚点添加 -->
-    <script src="../docs/js/add-card-anchors.js"></script>
-    
-    <!-- 5. 页面保护脚本 -->
-    <script src="../docs/js/protection.min.js" defer></script>
-    
-</body>
-</html>
+{% block content %}
+        <section class="catalog-hero{% if not artwork %} hero-without-art{% endif %}" aria-labelledby="pageTitle">
+            <div class="hero-copy">
+                <p class="hero-meta"><a href="{{ root }}">全部系列</a> <span aria-hidden="true">/</span> {{ section.cards | length }} 条影视条目</p>
+                <h1 id="pageTitle">{{ section.title }}</h1>
+                {% if section.description %}<p class="hero-description">{{ section.description }}</p>{% endif %}
+                {% if section.tags %}
+                <ul class="series-tags" aria-label="系列标签">
+                    {% for tag in section.tags %}<li>{{ tag }}</li>{% endfor %}
+                </ul>
+                {% endif %}
+            </div>
+            {% include "hero-art-tpl.html" %}
+        </section>
+        <section id="catalog" class="catalog-section" aria-labelledby="{{ section.id }}" tabindex="-1">
+            <div class="catalog-toolbar">
+                <h2 id="{{ section.id }}">影视目录</h2>
+                <nav class="section-navigation-bar" aria-label="相邻系列">
+                    {% if previous %}<a class="section-page-link" rel="prev" href="{{ root }}{{ previous.path }}" title="{{ previous.title }}">← 上一系列</a>{% endif %}
+                    {% if following %}<a class="section-page-link" rel="next" href="{{ root }}{{ following.path }}" title="{{ following.title }}">下一系列 →</a>{% endif %}
+                </nav>
+            </div>
+            {% if section.cards %}
+            <div class="catalog-grid">
+                {% for card in section.cards %}
+                    {% include "card-tpl.html" %}
+                {% endfor %}
+            </div>
+            {% else %}
+            <p class="catalog-empty">本系列暂无影视条目。</p>
+            {% endif %}
+        </section>
+{% endblock %}

@@ -1,15 +1,17 @@
-              <div class="col-sm-12 col-md-6 col-lg-4 mb-4">
-                  <a href="{{ section_link }}" class="section-card">
-                      <div class="card h-100">
-                          <img src="{{ poster_path }}" class="card-img-top" alt="{{ section_name }}" style="height: 200px; object-fit: cover;">
-                          <div class="card-body">
-                              <span class="section-badge">{{ count }} 部</span>
-                              <h4 class="card-title">{{ section_name }}</h4>
-                              <p class="card-text">{{ description }}</p>
-                              <div class="text-muted small">
-                                  {{ tags }}
-                              </div>
-                          </div>
-                      </div>
-                  </a>
-              </div>
+                <article id="{{ item.id }}" class="series-card">
+                    <a href="{{ root }}{{ item.path }}">
+                        {% if item.poster %}<img class="series-poster" src="{{ cover_path(root, item.poster) }}" alt="" loading="lazy" decoding="async">{% endif %}
+                        <div class="series-body">
+                            <div class="series-title">
+                                <h3>{{ item.title }}</h3>
+                                <span>{{ item.cards | length }} 条</span>
+                            </div>
+                            {% if item.description %}<p>{{ item.description }}</p>{% endif %}
+                            {% if item.tags %}
+                            <ul class="series-tags" aria-label="系列标签">
+                                {% for tag in item.tags %}<li>{{ tag }}</li>{% endfor %}
+                            </ul>
+                            {% endif %}
+                        </div>
+                    </a>
+                </article>

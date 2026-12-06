@@ -121,7 +121,7 @@ document.addEventListener('DOMContentLoaded', function() {
     downloadInfo.style.display = 'none';
 
     confirmButton.disabled = true;
-    confirmButton.textContent = `等待支付 (${cnt})`;
+    confirmButton.textContent = `我已支付 (${cnt})`;
 
     timer = setInterval(function () {
       cnt--;
@@ -156,7 +156,7 @@ document.addEventListener('DOMContentLoaded', function() {
           }, 120000);
         };
       } else {
-        confirmButton.textContent = `等待支付 (${cnt})`;
+        confirmButton.textContent = `我已支付 (${cnt})`;
       }
     }, 1000);
   });

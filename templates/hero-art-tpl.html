@@ -1,0 +1,7 @@
+{% if artwork %}
+            <div class="hero-art" data-covers="{{ artwork | length }}" aria-hidden="true">
+                {% for src in artwork %}
+                <img class="hero-cover" src="{{ src }}" alt=""{% if loop.index == (2 if artwork | length > 1 else 1) %} fetchpriority="high"{% endif %}>
+                {% endfor %}
+            </div>
+{% endif %}
