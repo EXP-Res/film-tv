@@ -13,7 +13,6 @@
     --action: #a7294d;
     --action-hover: #bd365b;
     --hero: #191d2e;
-    --wave: #fd92af36;
     --gutter: clamp(1rem, 4vw, 3rem);
     --catalog-header-offset: 9rem;
 }
@@ -225,18 +224,42 @@ a:hover { color: var(--accent-hover); }
 .hero-art {
     --poster-width: clamp(7.5rem, 15.5vw, 11.8rem);
     --poster-spread: clamp(4.35rem, 10.35vw, 8.6rem);
-    --wave-step: 2.8rem;
     --art-fade: 90deg;
+    --grid-size: 24px;
+    --grid-line: #d0a5bf35;
+    --ring-size: clamp(16rem, 34vw, 26.5rem);
+    --ring-line: #ed9eb97a;
+    position: relative;
     display: grid;
     isolation: isolate;
     min-width: 0;
+    overflow: hidden;
     place-items: center;
     padding: 2.1rem 1rem 2.25rem;
     background:
         linear-gradient(var(--art-fade), var(--hero), transparent 34%),
-        repeating-radial-gradient(ellipse at 55% 56%,
-            transparent 0 calc(var(--wave-step) - 1px), var(--wave) calc(var(--wave-step) - 1px) var(--wave-step)),
+        linear-gradient(var(--grid-line) 1px, transparent 1px) center / var(--grid-size) var(--grid-size),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) center / var(--grid-size) var(--grid-size),
         radial-gradient(ellipse at 56% 55%, #673148 0%, #38253e 48%, var(--hero) 82%);
+}
+.hero-art::before,
+.hero-art::after {
+    position: absolute;
+    z-index: -1;
+    top: 53%;
+    left: 54%;
+    width: var(--ring-size);
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    border: 1px solid var(--ring-line);
+    border-radius: 50%;
+    pointer-events: none;
+    content: "";
+}
+.hero-art::after {
+    width: calc(var(--ring-size) * 1.21);
+    border-style: dashed;
+    opacity: .6;
 }
 .hero-cover {
     display: block;
@@ -472,9 +495,13 @@ a:hover { color: var(--accent-hover); }
     .hero-art {
         --poster-width: clamp(5.15rem, 27vw, 9rem);
         --poster-spread: clamp(3rem, 17vw, 6rem);
-        --wave-step: 1.9rem;
         --art-fade: 180deg;
+        --grid-size: 20px;
+        --ring-size: clamp(12rem, 65vw, 18rem);
         padding: 1.05rem 1rem 1.4rem;
+    }
+    .hero-art::before, .hero-art::after {
+        mask-image: linear-gradient(transparent 18%, #000 35%);
     }
 }
 
