@@ -17,7 +17,8 @@
                         {% endif %}
                         {% if card.directory or card.download_link %}
                         <div class="film-actions">
-                            {% if card.directory %}<a class="section-page-link" href="{{ card.directory }}" target="_blank" rel="noopener">查看目录</a>{% endif %}
+                            {% if card.directory %}<a class="section-page-link" href="{{ card.directory }}" target="_blank" rel="noopener"
+                               data-directory-title="{{ card.title }}">查看目录</a>{% endif %}
                             {% if card.download_link %}
                             <button type="button" class="download-button" data-bs-toggle="modal" data-bs-target="#downloadModal"
                                     data-bs-download="{{ card.download_link }}" data-uuid="{{ card.password }}">{{ card.download_name or "下载" }}</button>

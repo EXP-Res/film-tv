@@ -32,7 +32,7 @@ SEO_AUTHOR=Classic Film & TV
 
 SEO_DOMAIN=https://exp-res.github.io/film-tv/
 
-SEO_IMAGE=./docs/movies.png
+SEO_IMAGE=./docs/movies.webp
 
 SEO_LOCALE=zh_CN
 ```

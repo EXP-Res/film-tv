@@ -397,10 +397,25 @@ a:hover { color: var(--accent-hover); }
 .film-actions { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .8rem; }
 .film-footer { grid-column: 1 / -1; padding-top: .6rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .81rem; }
 
-.payment-dialog { border: 1px solid var(--line); border-radius: .9rem; background: var(--surface); color: var(--ink); }
-.payment-dialog .modal-header, .payment-dialog .modal-footer { border-color: var(--line); }
-.payment-dialog .btn-close { filter: invert(1); }
-.payment-dialog .modal-title { font-size: 1.3rem; font-weight: 750; }
+.payment-dialog, .directory-dialog {
+    border: 1px solid var(--line);
+    border-radius: .9rem;
+    background: var(--surface);
+    color: var(--ink);
+}
+.payment-dialog .modal-header, .payment-dialog .modal-footer, .directory-dialog .modal-header { border-color: var(--line); }
+.payment-dialog .btn-close, .directory-dialog .btn-close { filter: invert(1); }
+.payment-dialog .modal-title, .directory-dialog .modal-title { font-size: 1.3rem; font-weight: 750; }
+.directory-dialog .modal-title { overflow-wrap: anywhere; }
+.directory-dialog .modal-body { color: var(--muted); }
+.directory-dialog p, .directory-dialog pre { margin: 0; }
+.directory-dialog pre {
+    color: var(--ink);
+    font-size: .9rem;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
 .payment-dialog .modal-title span { color: var(--accent); }
 .payment-dialog .btn-primary:disabled { border-color: var(--line); background: var(--raised); color: var(--muted); }
 .payment-note { margin: 0 0 .8rem; color: var(--muted); font-size: .9rem; }

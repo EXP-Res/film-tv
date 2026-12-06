@@ -210,7 +210,7 @@ def main():
     site_name = config["INDEX_TITLE"].strip("📺 ")
     home_title = config.get("SEO_TITLE") or config["SITE_TITLE"]
     home_description = config["SEO_DESCRIPTION"]
-    site_image = config.get("SEO_IMAGE", "docs/movies.png")
+    site_image = config.get("SEO_IMAGE", "docs/movies.webp")
     common = {
         "config": config,
         "sections": sections,
